@@ -48,14 +48,14 @@ int main() {
 
     printf("Сервер: ожидание подключения...\n");
 
+    int clients[FD_SETSIZE] = {0};
+
     while (1) {
         FD_ZERO(&read_fds);
         FD_SET(server_fd, &read_fds);
 
         max_fd = server_fd;
         
-        static int clients[FD_SETSIZE] = {0};
-
         for (int i = 0; i < FD_SETSIZE; i++) {
             if (clients[i] > 0) {
                 FD_SET(clients[i], &read_fds);
